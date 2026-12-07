@@ -24,6 +24,12 @@ export const Titlebar: React.FC<Props> = ({ setTheme, theme }) => {
             Work
           </a>
           <a
+            href="#experience"
+            className="text-secondary hover:text-aero-600 dark:hover:text-aero-400 rounded-full px-3 py-1.5 text-sm font-medium transition-colors"
+          >
+            Experience
+          </a>
+          <a
             href="#about"
             className="text-secondary hover:text-aero-600 dark:hover:text-aero-400 rounded-full px-3 py-1.5 text-sm font-medium transition-colors"
           >
