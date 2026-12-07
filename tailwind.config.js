@@ -8,8 +8,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        display: ["Cinzel", "Trajan Pro", "serif"],
         sans: [
-          "Inter",
+          "EB Garamond",
+          "Garamond",
+          "Georgia",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -18,17 +21,18 @@ export default {
       },
       colors: {
         aero: {
-          // Apple-blue / Aero-cyan accent scale
-          50: "#eef7ff",
-          100: "#d9edff",
-          200: "#bce0ff",
-          300: "#8ecdff",
-          400: "#59b0ff",
-          500: "#2997ff",
-          600: "#0a84ff",
-          700: "#0b6bd8",
-          800: "#1156ab",
-          900: "#144b87",
+          // Versailles gilt scale (kept under the old "aero" name so every
+          // existing accent class turns gold without touching components)
+          50: "#fbf6e9",
+          100: "#f5e9c8",
+          200: "#ecd594",
+          300: "#e0bd5c",
+          400: "#d4a537",
+          500: "#c08f24",
+          600: "#a5761b",
+          700: "#845b17",
+          800: "#6b4918",
+          900: "#573c17",
         },
       },
       borderRadius: {
@@ -36,10 +40,10 @@ export default {
       },
       boxShadow: {
         glass:
-          "0 10px 40px -12px rgba(16, 42, 82, 0.35), inset 0 1px 0 0 rgba(255,255,255,0.55)",
+          "0 14px 40px -14px rgba(74, 48, 12, 0.45), inset 0 1px 0 0 rgba(255,244,214,0.6)",
         "glass-dark":
-          "0 18px 50px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255,255,255,0.12)",
-        glow: "0 0 0 1px rgba(41,151,255,0.35), 0 12px 40px -8px rgba(41,151,255,0.45)",
+          "0 18px 50px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(236,213,148,0.18)",
+        glow: "0 0 0 1px rgba(212,165,55,0.55), 0 12px 36px -8px rgba(212,165,55,0.5)",
       },
       backdropBlur: {
         xs: "2px",

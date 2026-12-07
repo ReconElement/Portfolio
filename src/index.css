@@ -3,42 +3,43 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/*  Design tokens                                                      */
+/*  Design tokens: "Versailles" — ivory & gilt by day,                 */
+/*  royal azure & gilt by night                                        */
 /* ------------------------------------------------------------------ */
 :root {
-  --text-primary: #1d1d1f;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
+  --text-primary: #2a1c0c;
+  --text-secondary: #5a4429;
+  --text-muted: #7a6446;
 
-  /* Frosted glass surface */
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-bg-strong: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.75);
-  --glass-hairline: rgba(15, 42, 82, 0.08);
+  --gold-bright: #e6c66e;
 
-  /* Aero background wash */
-  --bg-base: #dbeafe;
-  --glow-a: rgba(41, 151, 255, 0.45);
-  --glow-b: rgba(129, 210, 255, 0.55);
-  --glow-c: rgba(196, 181, 253, 0.4);
+  --glass-bg: rgba(253, 248, 236, 0.88);
+  --glass-bg-strong: rgba(255, 251, 241, 0.95);
+  --glass-border: rgba(176, 132, 44, 0.75);
+  --frame-inner: rgba(176, 132, 44, 0.38);
+
+  --bg-base: #efe4cb;
+  --pattern-opacity: 0.16;
+  --vignette: rgba(92, 58, 16, 0.35);
+  --candle: rgba(255, 240, 200, 0.9);
 
   color-scheme: light;
 }
 
 html.dark {
-  --text-primary: #f5f5f7;
-  --text-secondary: #c3c7cf;
-  --text-muted: #8b909a;
+  --text-primary: #f6ead0;
+  --text-secondary: #dccaa2;
+  --text-muted: #b39f78;
 
-  --glass-bg: rgba(22, 30, 46, 0.5);
-  --glass-bg-strong: rgba(20, 28, 44, 0.68);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-hairline: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(13, 24, 58, 0.86);
+  --glass-bg-strong: rgba(17, 30, 70, 0.93);
+  --glass-border: rgba(212, 165, 55, 0.7);
+  --frame-inner: rgba(212, 165, 55, 0.32);
 
-  --bg-base: #070b16;
-  --glow-a: rgba(41, 151, 255, 0.35);
-  --glow-b: rgba(20, 120, 200, 0.4);
-  --glow-c: rgba(76, 29, 149, 0.45);
+  --bg-base: #0b1533;
+  --pattern-opacity: 0.14;
+  --vignette: rgba(40, 6, 16, 0.75);
+  --candle: rgba(212, 165, 55, 0.16);
 
   color-scheme: dark;
 }
@@ -53,69 +54,58 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  font-size: 17px; /* Garamond reads small; lift the whole scale a touch */
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "EB Garamond", Garamond, Georgia, serif;
   color: var(--text-primary);
   background-color: var(--bg-base);
-  background-image:
-    radial-gradient(60rem 60rem at 12% -10%, var(--glow-b), transparent 60%),
-    radial-gradient(50rem 50rem at 100% 0%, var(--glow-a), transparent 55%),
-    radial-gradient(55rem 55rem at 50% 120%, var(--glow-c), transparent 60%);
-  background-attachment: fixed;
   transition: background-color 0.6s ease, color 0.4s ease;
 }
 
 ::selection {
-  background: rgba(41, 151, 255, 0.28);
+  background: rgba(201, 162, 74, 0.35);
 }
 
 /* ------------------------------------------------------------------ */
-/*  Aero glass surfaces                                                */
+/*  Gilded frames (the old "glass" surfaces keep their class names)    */
 /* ------------------------------------------------------------------ */
 @layer components {
   .glass {
     position: relative;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    box-shadow: var(--tw-shadow, 0 10px 40px -12px rgba(16, 42, 82, 0.35)),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: var(--tw-shadow, 0 14px 40px -14px rgba(74, 48, 12, 0.45)),
+      inset 0 0 0 4px var(--glass-bg), inset 0 0 0 5px var(--frame-inner);
   }
 
   .glass-strong {
     background: var(--glass-bg-strong);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
   }
 
-  /* Glossy Aero highlight running along the top edge */
+  /* A line of gilt light along the top edge */
   .aero-sheen::before {
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
-    height: 45%;
+    height: 2px;
     border-radius: inherit;
     background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.5),
-      rgba(255, 255, 255, 0)
+      90deg,
+      transparent,
+      var(--gold-bright) 20%,
+      #fff3c9 50%,
+      var(--gold-bright) 80%,
+      transparent
     );
+    opacity: 0.6;
     pointer-events: none;
-    opacity: 0.7;
-  }
-
-  html.dark .aero-sheen::before {
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.14),
-      rgba(255, 255, 255, 0)
-    );
   }
 
   .text-secondary {
@@ -126,40 +116,57 @@ body {
   }
 }
 
-/* Slow "Ken Burns" drift on the wallpaper slideshow */
-.bg-layer {
-  animation: kenburns 28s ease-in-out infinite alternate;
-  transform-origin: center;
-  will-change: transform, opacity;
+/* Frames are carved, not pills: square them off (pills keep their shape) */
+.glass:not(.rounded-full) {
+  border-radius: 10px;
 }
 
-@keyframes kenburns {
-  from {
-    transform: scale(1.05);
-  }
-  to {
-    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
-  }
+/* Gilt corner flourishes on every framed panel */
+.glass:not(.rounded-full)::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23c9a24a' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='matrix(1 0 0 1 0 0)'%3E%3Cpath d='M2 38V12C2 6 6 2 12 2h26'/%3E%3Cpath d='M7 30V14c0-4 3-7 7-7h16'/%3E%3Cpath d='M12 12c0-3 4-4 5-1s-2 5-4 3'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23c9a24a'/%3E%3Cpath d='M18 4c3 2 6 2 9 0M4 18c2 3 2 6 0 9'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23c9a24a' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='matrix(-1 0 0 1 40 0)'%3E%3Cpath d='M2 38V12C2 6 6 2 12 2h26'/%3E%3Cpath d='M7 30V14c0-4 3-7 7-7h16'/%3E%3Cpath d='M12 12c0-3 4-4 5-1s-2 5-4 3'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23c9a24a'/%3E%3Cpath d='M18 4c3 2 6 2 9 0M4 18c2 3 2 6 0 9'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23c9a24a' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='matrix(1 0 0 -1 0 40)'%3E%3Cpath d='M2 38V12C2 6 6 2 12 2h26'/%3E%3Cpath d='M7 30V14c0-4 3-7 7-7h16'/%3E%3Cpath d='M12 12c0-3 4-4 5-1s-2 5-4 3'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23c9a24a'/%3E%3Cpath d='M18 4c3 2 6 2 9 0M4 18c2 3 2 6 0 9'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23c9a24a' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='matrix(-1 0 0 -1 40 40)'%3E%3Cpath d='M2 38V12C2 6 6 2 12 2h26'/%3E%3Cpath d='M7 30V14c0-4 3-7 7-7h16'/%3E%3Cpath d='M12 12c0-3 4-4 5-1s-2 5-4 3'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23c9a24a'/%3E%3Cpath d='M18 4c3 2 6 2 9 0M4 18c2 3 2 6 0 9'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 30px 30px;
+  background-position: top left, top right, bottom left, bottom right;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bg-layer {
-    animation: none;
-    transform: scale(1.05);
-  }
+/* Section eyebrows read as engraved labels between fleurons */
+.eyebrow::before {
+  content: "\2767\00a0\00a0";
+  opacity: 0.8;
+}
+.eyebrow::after {
+  content: "\00a0\00a0\2619";
+  opacity: 0.8;
 }
 
-/* Subtle scrollbar to match the frosted aesthetic */
+/* Background: fleur-de-lis diaper over a lattice */
+.baroque-pattern {
+  opacity: var(--pattern-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 60 60'%3E%3Cg fill='%23b08a2e'%3E%3Cpath d='M30 6c4 6 5 12 0 22-5-10-4-16 0-22z'/%3E%3Cpath d='M29 28c-4-6-12-8-15-3-2 4 2 8 5 6-2-2-1-5 2-4 3 1 6 3 8 5z'/%3E%3Cpath d='M31 28c4-6 12-8 15-3 2 4-2 8-5 6 2-2 1-5-2-4-3 1-6 3-8 5z'/%3E%3Crect x='22' y='29' width='16' height='3' rx='1'/%3E%3Cpath d='M30 32c-2 4-5 6-8 6 2-2 4-4 5-6zM30 32c2 4 5 6 8 6-2-2-4-4-5-6zM28.5 32h3L30 39z'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 60 60' fill='none' stroke='%23b08a2e' stroke-width='0.6'%3E%3Cpath d='M0 30L30 0l30 30-30 30z'/%3E%3C/svg%3E");
+  background-size: 72px 72px, 72px 72px;
+  background-position: 0 0, 36px 36px;
+}
+
+/* Scrollbar in gilt */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(120, 150, 190, 0.4);
+  background: rgba(201, 162, 74, 0.55);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(120, 150, 190, 0.6);
+  background: rgba(201, 162, 74, 0.8);
   background-clip: content-box;
 }

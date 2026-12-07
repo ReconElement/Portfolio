@@ -1,30 +1,52 @@
 @import url("index.css");
 
-/* Display headings — tight, Apple-style tracking */
+/* Display type: engraved Roman capitals, as on the Versailles facades */
+.display,
+.headline,
+.eyebrow {
+  font-family: "Cinzel", "Trajan Pro", serif;
+}
+
 .display {
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
 }
 
 .headline {
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
 }
 
 .eyebrow {
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
-/* Keep hero text legible over the photographic wallpaper */
+/* Keep hero text legible over the damask */
 .legible {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5), 0 2px 26px rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 0 rgba(255, 248, 230, 0.9), 0 2px 22px rgba(255, 244, 214, 0.8);
 }
 html.dark .legible {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 30px rgba(0, 0, 0, 0.65);
 }
 .legible-accent {
-  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 1px 0 rgba(90, 60, 10, 0.25));
 }
 html.dark .legible-accent {
-  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.55));
+}
+
+/* The sun emblem turns, slowly, as a king's should */
+.sun-rays {
+  transform-origin: 60px 60px;
+  animation: sun-turn 90s linear infinite;
+}
+@keyframes sun-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun-rays {
+    animation: none;
+  }
 }

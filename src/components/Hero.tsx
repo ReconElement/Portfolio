@@ -1,4 +1,5 @@
 import '../App.css';
+import { Flourish, SunEmblem } from './Ornaments';
 
 const Hero = () => {
   return (
@@ -6,6 +7,8 @@ const Hero = () => {
       id="top"
       className="relative mx-auto flex max-w-5xl flex-col items-center px-5 pb-14 pt-16 text-center sm:px-6 sm:pt-28"
     >
+      <SunEmblem className="animate-fade-up mb-6 h-24 w-24 drop-shadow-[0_6px_18px_rgba(138,100,32,0.45)] sm:h-28 sm:w-28" />
+
       <div className="animate-fade-up glass-strong aero-sheen text-secondary mb-6 rounded-full px-4 py-1.5 text-xs font-medium tracking-wide sm:mb-7">
         <span className="eyebrow text-[10px] sm:text-[11px]">Software Developer</span>
       </div>
@@ -24,6 +27,8 @@ const Hero = () => {
         Backend & systems engineering.
       </p>
 
+      <Flourish className="animate-fade-up mt-5 h-5 w-56 text-aero-600 dark:text-aero-400" />
+
       <p
         className="legible animate-fade-up mt-6 max-w-xl text-[clamp(1rem,3.5vw,1.25rem)] font-medium leading-relaxed sm:mt-7"
         style={{ color: 'var(--text-primary)', animationDelay: '0.2s' }}
@@ -38,7 +43,7 @@ const Hero = () => {
       >
         <a
           href="#work"
-          className="rounded-full bg-gradient-to-b from-aero-500 to-aero-700 px-6 py-3 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.03] active:scale-95"
+          className="rounded-full bg-gradient-to-b px-6 py-3 text-sm font-semibold text-[#2a1c0c] shadow-glow from-aero-300 to-aero-600 transition-transform hover:scale-[1.03] active:scale-95"
         >
           View my work
         </a>
