@@ -12,7 +12,7 @@ export const personalInfo = {
   fullHandle: "omkar_panda",
   title: "Full Stack Engineer",
   // Path to a JPG/PNG in /public, or "" to show initials instead.
-  avatar: "",
+  avatar: "/images/profile/github-avatar.png",
   availableForHire: false,
   location: "Berhampur, Odisha, India",
   email: "omkarpanda895@gmail.com",
