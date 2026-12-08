@@ -123,6 +123,7 @@ export const techStack: TechItem[] = [
   { name: "Git", icon: "/icons/tech/Git.svg" },
   { name: "GitHub", icon: "/icons/tech/GitHub.svg", invert: true },
   { name: "Postman", icon: "/icons/tech/Postman.svg" },
+  { name: "Claude", icon: "/icons/tech/claude.png" },
 ];
 
 // ==========================================
