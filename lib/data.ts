@@ -286,6 +286,7 @@ const allExperiences: Experience[] = [
   {
     role: "Full Stack Engineer",
     company: "Freelance",
+    companyLogo: "/images/company-logos/freelance.svg",
     period: "Apr 2024 - Aug 2025",
     location: "Remote",
     type: "Freelance",
