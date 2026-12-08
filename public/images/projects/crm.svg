@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="632" viewBox="0 0 1200 632">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <radialGradient id="glow" cx="78%" cy="18%" r="70%">
+      <stop offset="0" stop-color="#14b8a6" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#14b8a6"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="632" fill="#0b0b0d"/>
+  <rect width="1200" height="632" fill="url(#grid)"/>
+  <rect width="1200" height="632" fill="url(#glow)"/>
+  <text x="64" y="92" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="20" fill="#14b8a6" letter-spacing="3">OAUTH 2.0 · FASTAPI</text>
+  <text x="64" y="142" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#f2f2f2">CRM Integrations</text>
+  <rect x="64" y="290" width="240" height="110" rx="14" fill="#16161a" fill-opacity="1" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="184.0" y="337.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Web app</text>
+  <text x="184.0" y="369.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">connect →</text>
+  <rect x="394" y="260" width="300" height="170" rx="14" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-opacity="0.9" stroke-width="2"/>
+  <text x="544.0" y="337.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">FastAPI</text>
+  <text x="544.0" y="369.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">auth code · state · refresh</text>
+  <rect x="880" y="190" width="270" height="80" rx="14" fill="#16161a" fill-opacity="1" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="1015.0" y="239.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Airtable</text>
+  <rect x="880" y="305" width="270" height="80" rx="14" fill="#16161a" fill-opacity="1" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="1015.0" y="354.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">HubSpot</text>
+  <rect x="880" y="420" width="270" height="80" rx="14" fill="#16161a" fill-opacity="1" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="1015.0" y="469.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Notion</text>
+  <rect x="394" y="510" width="300" height="90" rx="14" fill="#16161a" fill-opacity="1" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="544.0" y="547.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Token store</text>
+  <text x="544.0" y="579.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">Redis</text>
+  <path d="M304 345L390 345" stroke="#14b8a6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M694 300L876 230" stroke="#14b8a6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M694 345L876 345" stroke="#14b8a6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="790" y="332" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#b9b9c0">OAuth 2.0</text>
+  <path d="M694 390L876 460" stroke="#14b8a6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M544 430L544 506" stroke="#14b8a6" stroke-width="2.5" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+</svg>

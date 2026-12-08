@@ -151,6 +151,7 @@ const kw = (s: string) => `<span class="tech-keyword">${s}</span>`;
 export const projects: Project[] = [
   {
     title: "CrocTrade",
+    image: "/images/projects/croctrade.svg",
     description: `A multi-service crypto trading platform for SOL, BTC and ETH: the backend API, ${kw("matching engine")} and market-data poller run as independent TypeScript services, decoupled by ${kw("Redis Streams")} as a replayable event log, with ${kw("PostgreSQL")} as the source of truth for balances, orders and trades.`,
     techs: [
       { name: "TypeScript", icon: "/icons/tech/TypeScript.svg", tooltip: "TypeScript: backend, engine and poller services in one Turborepo" },
@@ -163,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     title: "Hire",
+    image: "/images/projects/hire.svg",
     description: `A data-heavy hiring platform connecting HR professionals to engineers: ${kw("Express + TypeScript")} API with ${kw("Prisma")} over Postgres, ${kw("cookie-based JWT auth")} with role-based access, server-side pagination and ${kw("Zustand")} client state.`,
     techs: [
       { name: "TypeScript", icon: "/icons/tech/TypeScript.svg" },
@@ -174,12 +176,14 @@ export const projects: Project[] = [
   },
   {
     title: "Managed Authentication Service in Rust",
+    image: "/images/projects/rust-auth.svg",
     description: `A standalone, embeddable ${kw("authentication service")} in Rust: JWT issuance, validation and refresh with ${kw("HttpOnly cookies")}, session management, and ${kw("role-based access control")} declared per route instead of scattered through handlers.`,
     techs: [{ name: "Rust", icon: "/icons/tech/Rust.svg", invert: true }],
     githubUrl: "https://github.com/ReconElement/AuthenticationPrevsRS",
   },
   {
     title: "Video & Screen Conferencing",
+    image: "/images/projects/video-conf.svg",
     description: `Peer-to-peer video conferencing over ${kw("WebRTC")} (PeerJS): simultaneous video, audio and ${kw("screen-share streams")} in a React client, with a Node.js ${kw("WebSocket signaling")} server handling peer discovery and session lifecycle.`,
     techs: [
       { name: "React", icon: "/icons/tech/React-2.svg" },
@@ -191,6 +195,7 @@ export const projects: Project[] = [
   },
   {
     title: "CRM Integrations",
+    image: "/images/projects/crm.svg",
     description: `${kw("FastAPI")} integrations connecting web apps to Airtable, HubSpot and Notion through ${kw("OAuth 2.0")} authorization-code flows, with CSRF state checks, ${kw("token refresh")} and storage, and new providers added by configuration.`,
     techs: [
       { name: "Python", icon: "/icons/tech/python-logo.svg" },
@@ -200,12 +205,14 @@ export const projects: Project[] = [
   },
   {
     title: "Market Basket Analysis",
+    image: "/images/projects/market-basket.svg",
     description: `Data-mining on retail sales with ${kw("Apriori")} and ${kw("FP-growth")} to generate strong association rules, used to drive item placement, discounting and up-/down-sell strategies.`,
     techs: [{ name: "Python", icon: "/icons/tech/python-logo.svg" }],
     githubUrl: "https://github.com/ReconElement/MarketBasketAnalysis",
   },
   {
     title: "Face Mask Detection",
+    image: "/images/projects/face-mask.svg",
     description: `Real-time detection of whether a person in a video feed is wearing a mask, using a ${kw("MobileNetV2")} ${kw("convolutional neural network")}. Built at the peak of the pandemic.`,
     techs: [{ name: "Python", icon: "/icons/tech/python-logo.svg" }],
     githubUrl: "https://github.com/ReconElement/Face-Mask-Detection-using-Deep-Learning",

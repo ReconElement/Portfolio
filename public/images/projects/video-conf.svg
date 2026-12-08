@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="632" viewBox="0 0 1200 632">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <radialGradient id="glow" cx="78%" cy="18%" r="70%">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#a855f7"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="632" fill="#0b0b0d"/>
+  <rect width="1200" height="632" fill="url(#grid)"/>
+  <rect width="1200" height="632" fill="url(#glow)"/>
+  <text x="64" y="92" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="20" fill="#a855f7" letter-spacing="3">PEER-TO-PEER OVER WEBRTC</text>
+  <text x="64" y="142" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#f2f2f2">Video &amp; Screen Conferencing</text>
+  <rect x="64" y="230" width="300" height="190" rx="14" fill="#16161a" fill-opacity="1" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="214.0" y="317.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Peer A</text>
+  <text x="214.0" y="349.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">video · audio · screen</text>
+  <rect x="836" y="230" width="300" height="190" rx="14" fill="#16161a" fill-opacity="1" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="986.0" y="317.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Peer B</text>
+  <text x="986.0" y="349.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">video · audio · screen</text>
+  <rect x="450" y="500" width="300" height="100" rx="14" fill="#a855f7" fill-opacity="0.16" stroke="#a855f7" stroke-opacity="0.9" stroke-width="2"/>
+  <text x="600.0" y="542.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Signaling</text>
+  <text x="600.0" y="574.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">Node · WebSocket</text>
+  <path d="M364 300L832 300" stroke="#a855f7" stroke-width="2.5" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="598.0" y="288.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#b9b9c0">media (WebRTC, direct)</text>
+  <path d="M220 420L446 540" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="8 8" fill="none" marker-end="url(#arrow)"/>
+  <text x="333.0" y="468.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#b9b9c0">offer</text>
+  <path d="M754 540L980 420" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="8 8" fill="none" marker-end="url(#arrow)"/>
+  <text x="867.0" y="468.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#b9b9c0">answer</text>
+  <circle cx="214" cy="320" r="34" fill="none" stroke="#a855f7" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M160 400c10-36 98-36 108 0" fill="none" stroke="#a855f7" stroke-opacity="0.6" stroke-width="2"/>
+  <rect x="900" y="290" width="170" height="96" rx="8" fill="none" stroke="#a855f7" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M960 386v18M940 404h40" stroke="#a855f7" stroke-opacity="0.6" stroke-width="2"/>
+</svg>
