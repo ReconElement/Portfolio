@@ -256,6 +256,7 @@ const allExperiences: Experience[] = [
   {
     role: "Full Stack Engineer",
     company: "Interstate",
+    companyLogo: "/images/company-logos/interstate.jpg",
     period: "Aug 2026 - Present",
     location: "Remote",
     type: "Full-Time",
@@ -272,6 +273,7 @@ const allExperiences: Experience[] = [
   {
     role: "Software Development Engineer",
     company: "Cozentus Technologies Pvt. Ltd.",
+    companyLogo: "/images/company-logos/cozentus.jpg",
     period: "Oct 2023 - Apr 2024",
     location: "",
     type: "On-site",
