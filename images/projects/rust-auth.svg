@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="632" viewBox="0 0 1200 632">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <radialGradient id="glow" cx="78%" cy="18%" r="70%">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#f97316"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="632" fill="#0b0b0d"/>
+  <rect width="1200" height="632" fill="url(#grid)"/>
+  <rect width="1200" height="632" fill="url(#glow)"/>
+  <text x="64" y="92" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="20" fill="#f97316" letter-spacing="3">EMBEDDABLE AUTHENTICATION</text>
+  <text x="64" y="142" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#f2f2f2">Auth service in Rust</text>
+  <rect x="64" y="260" width="220" height="110" rx="14" fill="#16161a" fill-opacity="1" stroke="#f97316" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="174.0" y="307.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Client</text>
+  <text x="174.0" y="339.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">browser / app</text>
+  <rect x="400" y="230" width="330" height="170" rx="14" fill="#f97316" fill-opacity="0.16" stroke="#f97316" stroke-opacity="0.9" stroke-width="2"/>
+  <text x="565.0" y="307.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">auth-service</text>
+  <text x="565.0" y="339.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">issue · verify · refresh</text>
+  <rect x="860" y="200" width="290" height="90" rx="14" fill="#16161a" fill-opacity="1" stroke="#f97316" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="1005.0" y="237.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">GET /admin</text>
+  <text x="1005.0" y="269.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">role: admin</text>
+  <rect x="860" y="320" width="290" height="90" rx="14" fill="#16161a" fill-opacity="1" stroke="#f97316" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="1005.0" y="357.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">GET /me</text>
+  <text x="1005.0" y="389.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">role: user</text>
+  <path d="M284 315L396 315" stroke="#f97316" stroke-width="2.5" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="340.0" y="303.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#b9b9c0">HttpOnly JWT</text>
+  <path d="M730 290L856 245" stroke="#f97316" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M730 345L856 365" stroke="#f97316" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="64" y="500" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="20" fill="#b9b9c0">#[require_role("admin")]</text>
+  <text x="64" y="540" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="20" fill="#7d7d86">async fn admin_panel(session: Session) -&gt; impl Responder</text>
+  <text x="64" y="600" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" fill="#7d7d86">sessions · RBAC per route · token rotation</text>
+</svg>

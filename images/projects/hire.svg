@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="632" viewBox="0 0 1200 632">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <radialGradient id="glow" cx="78%" cy="18%" r="70%">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="632" fill="#0b0b0d"/>
+  <rect width="1200" height="632" fill="url(#grid)"/>
+  <rect width="1200" height="632" fill="url(#glow)"/>
+  <text x="64" y="92" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="20" fill="#3b82f6" letter-spacing="3">HIRING PLATFORM · FULL STACK</text>
+  <text x="64" y="142" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#f2f2f2">Hire</text>
+  <rect x="64" y="250" width="250" height="110" rx="14" fill="#16161a" fill-opacity="1" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="189.0" y="297.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">React</text>
+  <text x="189.0" y="329.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">Zustand state</text>
+  <rect x="394" y="250" width="280" height="110" rx="14" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6" stroke-opacity="0.9" stroke-width="2"/>
+  <text x="534.0" y="297.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Express API</text>
+  <text x="534.0" y="329.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">TypeScript · RBAC</text>
+  <rect x="754" y="250" width="180" height="110" rx="14" fill="#16161a" fill-opacity="1" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="844.0" y="297.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Prisma</text>
+  <text x="844.0" y="329.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#9a9aa2">ORM</text>
+  <rect x="1000" y="250" width="150" height="110" rx="14" fill="#16161a" fill-opacity="1" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="1075.0" y="314.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ececec">Postgres</text>
+  <path d="M314 305L390 305" stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="352.0" y="293.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#b9b9c0">JWT cookie</text>
+  <path d="M674 305L750 305" stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M934 305L996 305" stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="64" y="440" width="44" height="36" rx="18" fill="#3b82f6" fill-opacity="0.10" stroke="#3b82f6" stroke-opacity="0.4"/>
+  <text x="86.0" y="464" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#d6d6dc">HR</text>
+  <rect x="120" y="440" width="110" height="36" rx="18" fill="#3b82f6" fill-opacity="0.10" stroke="#3b82f6" stroke-opacity="0.4"/>
+  <text x="175.0" y="464" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#d6d6dc">Engineer</text>
+  <rect x="242" y="440" width="77" height="36" rx="18" fill="#3b82f6" fill-opacity="0.10" stroke="#3b82f6" stroke-opacity="0.4"/>
+  <text x="280.5" y="464" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#d6d6dc">Admin</text>
+  <rect x="64" y="500" width="297" height="36" rx="18" fill="#3b82f6" fill-opacity="0.10" stroke="#3b82f6" stroke-opacity="0.4"/>
+  <text x="212.5" y="524" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#d6d6dc">GET /jobs?page=3&amp;limit=20</text>
+  <rect x="373" y="500" width="220" height="36" rx="18" fill="#3b82f6" fill-opacity="0.10" stroke="#3b82f6" stroke-opacity="0.4"/>
+  <text x="483.0" y="524" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#d6d6dc">POST /applications</text>
+  <text x="64" y="600" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" fill="#7d7d86">roles · pagination · CRUD · hard deletes</text>
+</svg>
