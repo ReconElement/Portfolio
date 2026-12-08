@@ -145,13 +145,18 @@ export interface Project {
   techs: ProjectTech[];
   liveUrl?: string;
   githubUrl?: string;
+  // false keeps the card off the site until flipped back.
+  visible?: boolean;
 }
 
 const kw = (s: string) => `<span class="tech-keyword">${s}</span>`;
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     title: "Interstate: System Architecture",
+    // Hidden for now. To show it again: delete this line, run
+    // `python3 scripts/interstate-architecture.py`, rebuild and deploy.
+    visible: false,
     image: "/images/projects/interstate-architecture.svg",
     description: `The end-to-end flow of the ${kw("multi-chain trading terminal")} I work on (simplified): Solana ${kw("gRPC streams")} and EVM ${kw("WebSocket logs")} feed Go ingesters and indexers, events move over ${kw("Redis Streams")} into PostgreSQL, ${kw("TimescaleDB")}, ${kw("ClickHouse")} and Typesense, and Go token services push it to a Next.js app over ${kw("REST + WebSocket")}. Marked: the parts I built or worked on. Open the full-size diagram with the link icon.`,
     techs: [
@@ -233,6 +238,10 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ReconElement/Face-Mask-Detection-using-Deep-Learning",
   },
 ];
+
+export const projects: Project[] = allProjects.filter(
+  (p) => p.visible !== false
+);
 
 // ==========================================
 // EXPERIENCE
