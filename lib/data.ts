@@ -150,6 +150,20 @@ const kw = (s: string) => `<span class="tech-keyword">${s}</span>`;
 
 export const projects: Project[] = [
   {
+    title: "Interstate: System Architecture",
+    image: "/images/projects/interstate-architecture.svg",
+    description: `The end-to-end flow of the ${kw("multi-chain trading terminal")} I work on (simplified): Solana ${kw("gRPC streams")} and EVM ${kw("WebSocket logs")} feed Go ingesters and indexers, events move over ${kw("Redis Streams")} into PostgreSQL, ${kw("TimescaleDB")}, ${kw("ClickHouse")} and Typesense, and Go token services push it to a Next.js app over ${kw("REST + WebSocket")}. Marked: the parts I built or worked on. Open the full-size diagram with the link icon.`,
+    techs: [
+      { name: "Go", icon: "/icons/tech/go-logo.svg", tooltip: "Go: stream ingesters, EVM indexer and the token services" },
+      { name: "TypeScript", icon: "/icons/tech/TypeScript.svg", tooltip: "TypeScript: Solana indexers, trading backend and tracker workers" },
+      { name: "Redis", icon: "/icons/tech/redis.svg", tooltip: "Redis: Streams between ingest and writers, Pub/Sub for live updates, job queues" },
+      { name: "WebSocket", icon: "/icons/tech/websocket.svg", tooltip: "WebSocket: live boards, token pages and trackers" },
+      { name: "Next.js", icon: "/icons/tech/Next.js.svg", tooltip: "Next.js on edge workers, one shared socket across tabs" },
+      { name: "Solana", icon: "/icons/tech/solana.svg", tooltip: "Solana plus five EVM chains" },
+    ],
+    liveUrl: "/images/projects/interstate-architecture.svg",
+  },
+  {
     title: "CrocTrade",
     image: "/images/projects/croctrade.svg",
     description: `A multi-service crypto trading platform for SOL, BTC and ETH: the backend API, ${kw("matching engine")} and market-data poller run as independent TypeScript services, decoupled by ${kw("Redis Streams")} as a replayable event log, with ${kw("PostgreSQL")} as the source of truth for balances, orders and trades.`,
