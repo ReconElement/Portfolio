@@ -3,6 +3,21 @@
 // Apply the resume styling to the document
 #show: resume
 
+// Like timeline-entry, but only the header is kept together: the bullets may
+// continue on the next page (the template's entries never split, which left a
+// half-empty page 1 before the long Freelance entry).
+#let timeline-entry-long(body: none, ..args) = {
+  timeline-entry(..args)
+  {
+    show list: set list(
+      marker: box(fill: black, width: 3.5pt, height: 3.5pt, radius: 0pt, baseline: .5em),
+      body-indent: 0.8em,
+      indent: 0em,
+    )
+    body
+  }
+}
+
 // Create your header with name and contact information
 // Contacts are separated by ❖ symbols automatically
 
@@ -98,30 +113,42 @@ columns: 2,
   ],
 )
 
-// #timeline-entry(
-//   heading-left: "Freelance Fullstack Engineer",
-//   heading-right: "April 2024 – June, 2026",
-//   subheading-left: "Software Development Engineer",
-//   subheading-right: "Contract (Remote)",
-//   body: [
-//     - Architected and shipped full-stack TypeScript applications end to end, owning each product from
-//       PostgreSQL schema through the typed REST layer to the React client, keeping a single source of
-//       type truth across the network boundary.
-//     - Built and maintained RESTful APIs on Node.js and Express in TypeScript, serving high-traffic
-//       client-facing features under sustained production load.
-//     - Developed responsive React interfaces against typed API contracts, with explicit pending, empty,
-//       and error states across every mutating flow to eliminate ambiguous UI on slow or failed requests.
-//     - Containerised services with Docker and automated build, test, and deploy through CI/CD pipelines,
-//       making releases reproducible and rollback-safe rather than manual.
-//     - Instrumented and triaged production incidents across the stack, reducing critical bugs by 30%
-//       through targeted fixes backed by regression coverage.
-//     - Partnered directly with client teams and product owners to translate business requirements into
-//       technical designs, scoping trade-offs and constraints before implementation began.
-//     - Delivered DFDS Navig, a unified fleet-tracking dashboard surfacing live vessel location, predicted
-//       port ETA, and weather conditions on a single view, built on Node.js and React with event streams
-//       and message queues driving real-time updates from upstream tracking and weather feeds.
-//   ],
-// )
+#timeline-entry(
+  heading-left: "100xDevs",
+  heading-right: "August 2025 – April 2026",
+  subheading-left: "Full Stack Engineer",
+  subheading-right: "Noida, UP (On-site)",
+  body: [
+    - Built multiple specialised, low-latency Solana-based web apps and full-stack AI apps.
+    - Collaborated with multiple teams on their blockchain and Solana ventures, working in Rust.
+  ],
+)
+
+#timeline-entry-long(
+  heading-left: "Freelance",
+  heading-right: "April 2024 – August 2025",
+  subheading-left: "Full Stack Engineer",
+  subheading-right: "Remote",
+  body: [
+    - Architected and shipped full-stack TypeScript applications end to end, owning each product from
+      PostgreSQL schema through the typed REST layer to the React client, keeping a single source of
+      type truth across the network boundary.
+    - Built and maintained RESTful APIs on Node.js and Express in TypeScript, serving high-traffic
+      client-facing features under sustained production load.
+    - Developed responsive React interfaces against typed API contracts, with explicit pending, empty,
+      and error states across every mutating flow to eliminate ambiguous UI on slow or failed requests.
+    - Containerised services with Docker and automated build, test, and deploy through CI/CD pipelines,
+      making releases reproducible and rollback-safe rather than manual.
+    - Instrumented and triaged production incidents across the stack, reducing critical bugs by 30%
+      through targeted fixes backed by regression coverage.
+    - Partnered directly with client teams and product owners to translate business requirements into
+      technical designs, scoping trade-offs and constraints before implementation began.
+    - Delivered DFDS Navig, a unified fleet-tracking dashboard surfacing live vessel location, predicted
+      port ETA, and weather conditions on a single view, built on Node.js and React with event streams
+      and message queues driving real-time updates from upstream tracking and weather feeds.
+  ],
+)
+
 #timeline-entry(
   heading-left: "Cozentus Technologies Pvt. Ltd.",
   heading-right: "October 2023 – April 2024",
@@ -142,15 +169,6 @@ columns: 2,
   ],
 )
 
-// #timeline-entry(
-//   heading-left: "100xDevs",
-//   heading-right: "September 2025 – March, 2026",
-//   subheading-left: "Software Development Engineer (Super-30)",
-//   subheading-right: "Onsite",
-//   body: [
-//     - Collaborated with multiple teams on their blockchain and solana ventures.
-//   ],
-// )
 
 #section-header("Education")
 
