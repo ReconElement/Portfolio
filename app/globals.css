@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background-color: #050505 !important;
+  color-scheme: dark;
+  /* Hidden tooltips still take up layout and stick out past the right edge
+     on phones. hidden on body alone is applied to the viewport, which iOS
+     Safari lets you pan past anyway; clip on both keeps the clip on body
+     itself, and unlike hidden it doesn't make body a scroll container. */
+  overflow-x: clip;
+}
+
+body {
+  background-color: #050505 !important;
+  color: #ededed;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Selection */
+::selection {
+  background: rgba(161, 161, 170, 0.3);
+  color: #fff;
+}
+
+/* Float animation for background orbs */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(30px, -30px, 0);
+  }
+  66% {
+    transform: translate3d(-20px, 20px, 0);
+  }
+}
+
+/* Contribution scroll hide */
+.contribution-scroll::-webkit-scrollbar {
+  display: none;
+}
+.contribution-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom dashed border for tech badges */
+.border-custom-dashed {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Premium Project Highlights */
+.tech-keyword {
+  font-weight: 600;
+  color: #fafafa;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 0px;
+  transition: all 0.2s ease;
+}
+
+.tech-keyword:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
