@@ -12,6 +12,10 @@ export async function fetchContributions(
 ): Promise<ContributionData> {
   const res = await fetch(`${API_BASE}/${username}?y=last`, {
     cache: "force-cache",
+    // The build must not wait on this third-party API: on Vercel it has hung
+    // until the 60 s page-generation limit. On timeout the page ships without
+    // the data and the heatmap fetches it in the browser instead.
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) {
     throw new Error(`GitHub contributions request failed: ${res.status}`);
