@@ -4,6 +4,7 @@ import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import GlowBackground from "@/components/GlowBackground";
+import SteamEngine from "@/components/SteamEngine";
 import Footer from "@/components/Footer";
 import {
   personalInfo,
@@ -21,6 +22,7 @@ export default async function Home() {
   return (
     <>
       <GlowBackground />
+      <SteamEngine />
       <div className="relative z-10">
         <Navbar personalInfo={personalInfo} navLinks={navLinks} />
         <main>
