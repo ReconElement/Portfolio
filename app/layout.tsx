@@ -25,7 +25,13 @@ export const metadata: Metadata = {
   title,
   description: personalInfo.description,
   alternates: { canonical: "/" },
-  icons: { icon: `${basePath}/op.svg` },
+  icons: {
+    icon: [
+      { url: `${basePath}/favicon.ico`, sizes: "48x48" },
+      { url: `${basePath}/icon-192.png`, type: "image/png", sizes: "192x192" },
+    ],
+    apple: `${basePath}/apple-touch-icon.png`,
+  },
   openGraph: {
     title,
     description: personalInfo.description,
