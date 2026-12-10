@@ -23,6 +23,15 @@ export default async function Home() {
     <>
       <GlowBackground />
       <SteamEngine />
+      {/* Frosted haze over the engine behind the content column; fades out at the sides */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[60rem] z-[5] pointer-events-none bg-[#050505]/45 backdrop-blur-[3px]"
+        style={{
+          maskImage: "linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
+          WebkitMaskImage: "linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
+        }}
+      />
       <div className="relative z-10">
         <Navbar personalInfo={personalInfo} navLinks={navLinks} />
         <main>

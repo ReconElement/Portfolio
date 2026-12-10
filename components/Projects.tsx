@@ -179,7 +179,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
               <motion.div
                 key={project.title}
                 variants={fadeInUp}
-                className="group relative font-geist rounded-xl bg-zinc-900/25 border border-zinc-800/50 hover:border-zinc-700/40 hover:bg-zinc-900/30 ease-out transition-all duration-200 flex flex-col h-full"
+                className="group relative font-geist rounded-xl bg-zinc-900/45 backdrop-blur-md border border-zinc-800/50 hover:border-zinc-700/40 hover:bg-zinc-900/55 ease-out transition-all duration-200 flex flex-col h-full"
               >
                 {/* Project Image/Video */}
                 {project.video ? (

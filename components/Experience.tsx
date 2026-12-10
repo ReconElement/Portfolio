@@ -44,10 +44,10 @@ export default function Experience({
                     // Force GPU rendering in Safari early
                     WebkitTransform: "translateZ(0)",
                   }}
-                  className={`group rounded-2xl bg-zinc-900/25 border transition-colors duration-300 ${
+                  className={`group rounded-2xl bg-zinc-900/45 backdrop-blur-md border transition-colors duration-300 ${
                     isOpen
-                      ? "border-zinc-700/60 bg-zinc-900/40"
-                      : "border-zinc-800/50 hover:border-zinc-700/40 hover:bg-zinc-900/30"
+                      ? "border-zinc-700/60 bg-zinc-900/60"
+                      : "border-zinc-800/50 hover:border-zinc-700/40 hover:bg-zinc-900/55"
                   }`}
                 >
                   {/* A div, not a button, so the company link can sit inside

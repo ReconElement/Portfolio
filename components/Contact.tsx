@@ -21,7 +21,7 @@ function TwitterIcon() {
 }
 
 const liveCard =
-  "group flex flex-1 items-center justify-between p-4 sm:p-5 rounded-2xl bg-zinc-900/25 border border-zinc-800/50 hover:border-zinc-700/60 hover:bg-zinc-800/40 transition-all duration-300 ease-out relative overflow-hidden text-left w-full h-full";
+  "group flex flex-1 items-center justify-between p-4 sm:p-5 rounded-2xl bg-zinc-900/45 backdrop-blur-md border border-zinc-800/50 hover:border-zinc-700/60 hover:bg-zinc-800/55 transition-all duration-300 ease-out relative overflow-hidden text-left w-full h-full";
 const disabledCard =
   "flex flex-1 items-center justify-between p-4 sm:p-5 rounded-2xl bg-zinc-900/10 border border-zinc-800/30 relative overflow-hidden text-left w-full h-full cursor-not-allowed opacity-50";
 
@@ -124,7 +124,7 @@ export default function Contact({ personalInfo }: { personalInfo: PersonalInfo }
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4 sm:gap-6 mt-6">
             <motion.div
               variants={fadeInUp}
-              className="md:col-span-3 font-(--font-inter) px-6 py-8 sm:px-8 sm:py-10 rounded-2xl bg-linear-to-br from-zinc-900/40 to-zinc-900/10 border border-zinc-800/50 hover:border-zinc-700/50 transition-colors duration-300 flex flex-col justify-between h-full"
+              className="md:col-span-3 font-(--font-inter) px-6 py-8 sm:px-8 sm:py-10 rounded-2xl bg-linear-to-br from-zinc-900/60 to-zinc-900/35 backdrop-blur-md border border-zinc-800/50 hover:border-zinc-700/50 transition-colors duration-300 flex flex-col justify-between h-full"
             >
               <div>
                 <h3 className="text-2xl sm:text-3xl font-medium text-[#f0f0f0] mb-4 leading-snug">
