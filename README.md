@@ -1,14 +1,14 @@
 # Portfolio
 
 Omkar Panda's personal site: Next.js 16, React 19, Tailwind 4 and framer-motion,
-exported as static files and served from GitHub Pages
-(https://reconelement.github.io/Portfolio/, linked from omkarpanda.com).
+exported as static files. Production is Vercel (omkarpanda.com); a copy is
+also published to GitHub Pages (https://reconelement.github.io/Portfolio/).
 
 ```
 npm install
 npm run dev       # http://localhost:3000
-npm run build     # static export to out/ under the /Portfolio base path
-npm run deploy    # build, then publish out/ to the gh-pages branch
+npm run build     # static export to out/ at "/" (what Vercel runs, see vercel.json)
+npm run deploy    # build with the /Portfolio base path, publish out/ to gh-pages
 npm run resume    # compile resume/Omkar_Panda_Resume.typ to public/documents/ (needs typst)
 ```
 

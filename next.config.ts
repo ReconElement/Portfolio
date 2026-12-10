@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// Static export for GitHub Pages. The site is served under a base path
-// (https://reconelement.github.io/Portfolio/), set with NEXT_PUBLIC_BASE_PATH
-// at build time; `npm run build` sets it, `npm run dev` serves from "/".
+// Static export. Vercel (omkarpanda.com) serves it from "/" with `npm run build`;
+// the GitHub Pages copy (https://reconelement.github.io/Portfolio/) needs the
+// base path, which `npm run build:pages` sets through NEXT_PUBLIC_BASE_PATH.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {

@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "NEXT_PUBLIC_BASE_PATH=/Portfolio next build && touch out/.nojekyll",
+    "build": "next build",
     "lint": "eslint",
     "resume": "typst compile resume/Omkar_Panda_Resume.typ public/documents/Omkar_Panda_Resume.pdf",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d out -t"
+    "predeploy": "npm run build:pages",
+    "deploy": "gh-pages -d out -t",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/Portfolio next build && touch out/.nojekyll"
   },
   "dependencies": {
     "clsx": "^2.1.1",
