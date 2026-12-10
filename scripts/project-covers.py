@@ -1,185 +1,263 @@
 #!/usr/bin/env python3
-"""Generate the project cover images in public/images/projects/.
+"""Generate the project cover sketches in public/images/projects/.
 
-Each cover is an original architecture sketch of the project, drawn in the
-site's dark style. Re-run after editing: python3 scripts/project-covers.py
+Hand-drawn, Excalidraw-style diagrams: wobbly double strokes, hachure fills,
+hand-drawn arrows and the Virgil handwriting font (scripts/fonts, SIL OFL 1.1,
+embedded in each SVG so it renders inside an <img>). Drawing is seeded per
+image, so re-running gives the same pictures.
+
+Run: python3 scripts/project-covers.py
 """
-from pathlib import Path
+import base64
+import math
+import random
 from html import escape
+from pathlib import Path
 
-W, H = 1200, 632  # the card frame is ~1.9:1
-OUT = Path(__file__).resolve().parent.parent / "public" / "images" / "projects"
-FONT = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-MONO = "'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "public" / "images" / "projects"
+FONT_B64 = base64.b64encode((ROOT / "scripts" / "fonts" / "Virgil.woff2").read_bytes()).decode()
+W, H = 1200, 632
 
-
-def frame(accent, title, subtitle, body):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
-    </pattern>
-    <radialGradient id="glow" cx="78%" cy="18%" r="70%">
-      <stop offset="0" stop-color="{accent}" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
-    </radialGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="{accent}"/>
-    </marker>
-  </defs>
-  <rect width="{W}" height="{H}" fill="#0b0b0d"/>
-  <rect width="{W}" height="{H}" fill="url(#grid)"/>
-  <rect width="{W}" height="{H}" fill="url(#glow)"/>
-  <text x="64" y="92" font-family="{MONO}" font-size="20" fill="{accent}" letter-spacing="3">{escape(subtitle.upper())}</text>
-  <text x="64" y="142" font-family="{FONT}" font-size="46" font-weight="600" fill="#f2f2f2">{escape(title)}</text>
-{body}
-</svg>
-"""
+INK = "#1e1e1e"
+FILL = {  # Excalidraw's pastel palette
+    "blue": "#a5d8ff", "green": "#b2f2bb", "yellow": "#ffec99", "red": "#ffc9c9",
+    "violet": "#d0bfff", "orange": "#ffd8a8", "teal": "#96f2d7", "gray": "#e9ecef",
+}
 
 
-def box(x, y, w, h, label, sub="", accent="#888", strong=False):
-    fill = accent if strong else "#16161a"
-    fo = "0.16" if strong else "1"
-    out = [f'  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{fill}" fill-opacity="{fo}" stroke="{accent}" stroke-opacity="{0.9 if strong else 0.45}" stroke-width="2"/>']
-    cy = y + h / 2 + (-8 if sub else 9)
-    out.append(f'  <text x="{x + w/2}" y="{cy}" text-anchor="middle" font-family="{FONT}" font-size="26" font-weight="600" fill="#ececec">{escape(label)}</text>')
-    if sub:
-        out.append(f'  <text x="{x + w/2}" y="{cy + 32}" text-anchor="middle" font-family="{MONO}" font-size="17" fill="#9a9aa2">{escape(sub)}</text>')
-    return "\n".join(out)
+class Sketch:
+    def __init__(self, seed):
+        self.r = random.Random(seed)
+        self.parts = []
+        self.clips = 0
 
+    # -- primitives -------------------------------------------------------
+    def _j(self, s):
+        return self.r.uniform(-s, s)
 
-def arrow(x1, y1, x2, y2, accent, label="", both=False, dashed=False, lx=None, ly=None):
-    dash = ' stroke-dasharray="8 8"' if dashed else ""
-    start = ' marker-start="url(#arrow)"' if both else ""
-    s = f'  <path d="M{x1} {y1}L{x2} {y2}" stroke="{accent}" stroke-width="2.5"{dash} fill="none" marker-end="url(#arrow)"{start}/>'
-    if label:
-        tx = lx if lx is not None else (x1 + x2) / 2
-        ty = ly if ly is not None else (y1 + y2) / 2 - 12
-        s += f'\n  <text x="{tx}" y="{ty}" text-anchor="middle" font-family="{MONO}" font-size="16" fill="#b9b9c0">{escape(label)}</text>'
-    return s
+    def _stroke(self, x1, y1, x2, y2, rough=1.0):
+        """One wobbly pass of a line as a cubic Bézier."""
+        length = math.hypot(x2 - x1, y2 - y1) or 1
+        off = min(2.2, 0.6 + length * 0.006) * rough
+        nx, ny = -(y2 - y1) / length, (x2 - x1) / length
+        a = (x1 + self._j(off), y1 + self._j(off))
+        b = (x2 + self._j(off), y2 + self._j(off))
+        k1, k2 = self._j(off * 1.6), self._j(off * 1.6)
+        c1 = (x1 + (x2 - x1) * 0.33 + nx * k1, y1 + (y2 - y1) * 0.33 + ny * k1)
+        c2 = (x1 + (x2 - x1) * 0.66 + nx * k2, y1 + (y2 - y1) * 0.66 + ny * k2)
+        return f"M{a[0]:.1f} {a[1]:.1f} C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {b[0]:.1f} {b[1]:.1f}"
 
+    def line(self, x1, y1, x2, y2, color=INK, width=2.2, dashed=False, passes=2):
+        d = " ".join(self._stroke(x1, y1, x2, y2) for _ in range(passes))
+        dash = ' stroke-dasharray="10 9"' if dashed else ""
+        self.parts.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round"{dash}/>')
 
-def chips(x, y, items, accent):
-    out, cx = [], x
-    for it in items:
-        w = 22 + len(it) * 11
-        out.append(f'  <rect x="{cx}" y="{y}" width="{w}" height="36" rx="18" fill="{accent}" fill-opacity="0.10" stroke="{accent}" stroke-opacity="0.4"/>')
-        out.append(f'  <text x="{cx + w/2}" y="{y + 24}" text-anchor="middle" font-family="{MONO}" font-size="16" fill="#d6d6dc">{escape(it)}</text>')
-        cx += w + 12
-    return "\n".join(out)
+    def _hachure(self, x, y, w, h, color, gap=10, angle=-41, clip=None):
+        """Diagonal hatch lines clipped to a rectangle."""
+        t = math.tan(math.radians(angle))
+        segs = []
+        span = w + h
+        c = -span
+        while c < span * 2:
+            pts = []
+            for xx in (x, x + w):  # intersections with the vertical edges
+                yy = y + (xx - x) * t + c
+                if y <= yy <= y + h:
+                    pts.append((xx, yy))
+            for yy in (y, y + h):  # and with the horizontal edges
+                xx = x + (yy - y - c) / t
+                if x <= xx <= x + w:
+                    pts.append((xx, yy))
+            if len(pts) >= 2:
+                pts.sort()
+                (ax, ay), (bx, by) = pts[0], pts[-1]
+                if math.hypot(bx - ax, by - ay) > 4:
+                    segs.append(self._stroke(ax + 2, ay, bx - 2, by, rough=0.5))
+            c += gap
+        path = f'<path d="{" ".join(segs)}" fill="none" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>'
+        if clip:  # keep the hatching inside a non-rectangular shape
+            self.clips += 1
+            cid = f"c{self.clips}"
+            path = f'<clipPath id="{cid}">{clip}</clipPath><g clip-path="url(#{cid})">{path}</g>'
+        self.parts.append(path)
+
+    def box(self, x, y, w, h, label="", sub="", fill=None, dashed=False, size=30):
+        if fill:
+            self._hachure(x + 3, y + 3, w - 6, h - 6, FILL[fill])
+        o = 4  # corners overshoot a little, like a quick pen stroke
+        self.line(x - o * 0.5, y, x + w + o, y, dashed=dashed)
+        self.line(x + w, y - o * 0.5, x + w, y + h + o, dashed=dashed)
+        self.line(x + w + o * 0.5, y + h, x - o, y + h, dashed=dashed)
+        self.line(x, y + h + o * 0.5, x, y - o, dashed=dashed)
+        if label:
+            cy = y + h / 2 + (size * 0.35 if not sub else -2)
+            self.text(x + w / 2, cy, label, size)
+            if sub:
+                self.text(x + w / 2, cy + size * 0.95, sub, size * 0.7, color="#495057")
+
+    def ellipse(self, cx, cy, rx, ry, label="", fill=None, size=30):
+        if fill:
+            self._hachure(cx - rx, cy - ry, rx * 2, ry * 2, FILL[fill],
+                          clip=f'<ellipse cx="{cx}" cy="{cy}" rx="{rx - 3}" ry="{ry - 3}"/>')
+        for _ in range(2):
+            pts = []
+            start = self.r.uniform(0, math.tau)
+            for i in range(0, 27):
+                a = start + i * math.tau / 24
+                k = 1 + self._j(0.03)
+                pts.append((cx + rx * k * math.cos(a), cy + ry * k * math.sin(a)))
+            d = "M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in pts)
+            self.parts.append(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>')
+        if label:
+            self.text(cx, cy + size * 0.35, label, size)
+
+    def arrow(self, x1, y1, x2, y2, label="", dashed=False, both=False, label_dy=-14):
+        self.line(x1, y1, x2, y2, dashed=dashed)
+        self._head(x1, y1, x2, y2)
+        if both:
+            self._head(x2, y2, x1, y1)
+        if label:
+            self.text((x1 + x2) / 2, (y1 + y2) / 2 + label_dy, label, 22, color="#495057")
+
+    def _head(self, x1, y1, x2, y2, size=16):
+        a = math.atan2(y2 - y1, x2 - x1)
+        for s in (-1, 1):
+            ang = a + math.pi + s * math.radians(28)
+            self.line(x2, y2, x2 + size * math.cos(ang), y2 + size * math.sin(ang))
+
+    def elbow(self, pts, label="", dashed=False, label_at=0):
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            self.line(ax, ay, bx, by, dashed=dashed)
+        (ax, ay), (bx, by) = pts[-2], pts[-1]
+        self._head(ax, ay, bx, by)
+        if label:
+            (lx1, ly1), (lx2, ly2) = pts[label_at], pts[label_at + 1]
+            self.text((lx1 + lx2) / 2 + 26, (ly1 + ly2) / 2, label, 22, color="#495057", anchor="start")
+
+    def text(self, x, y, s, size, color=INK, anchor="middle"):
+        self.parts.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-family="Virgil, \'Comic Sans MS\', cursive" font-size="{size:.1f}" fill="{color}">{escape(s)}</text>')
+
+    def title(self, s, note=""):
+        self.text(56, 76, s, 46, anchor="start")
+        if note:
+            self.text(58, 116, note, 24, color="#868e96", anchor="start")
+
+    def svg(self):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+                f'<defs><style>@font-face{{font-family:"Virgil";src:url(data:font/woff2;base64,{FONT_B64}) format("woff2");}}</style></defs>'
+                f'<rect width="{W}" height="{H}" fill="#ffffff"/>' + "".join(self.parts) + "</svg>")
 
 
 covers = {}
 
-a = "#22c55e"
-candles = []
-for i, (o, c, hi, lo) in enumerate([(70, 40, 85, 30), (45, 62, 70, 38), (60, 50, 66, 42), (52, 78, 84, 48), (76, 66, 90, 60), (66, 92, 98, 62)]):
-    x = 900 + i * 40
-    top, bot = 160 - max(o, c), 160 - min(o, c)
-    col = a if c > o else "#ef4444"
-    candles.append(f'  <line x1="{x+9}" y1="{160-hi}" x2="{x+9}" y2="{160-lo}" stroke="{col}" stroke-width="2"/><rect x="{x}" y="{top}" width="18" height="{max(bot-top,3)}" fill="{col}" rx="2"/>')
-covers["croctrade"] = frame(a, "CrocTrade", "multi-service trading platform", "\n".join([
-    "\n".join(candles),
-    box(64, 260, 220, 100, "React UI", "orders · balances", a),
-    box(364, 260, 240, 100, "Backend API", "Express · REST", a),
-    box(684, 230, 260, 160, "Redis Streams", "replayable log", a, strong=True),
-    box(1004, 260, 150, 100, "Engine", "matching", a),
-    box(684, 480, 260, 100, "Poller", "SOL · BTC · ETH", a),
-    box(1004, 480, 150, 100, "Postgres", "truth", a),
-    arrow(284, 310, 360, 310, a),
-    arrow(604, 310, 680, 310, a, "orders"),
-    arrow(944, 310, 1000, 310, a),
-    arrow(814, 480, 814, 394, a, "prices", lx=868, ly=444),
-    arrow(1079, 360, 1079, 476, a, "reconcile", both=True, lx=1079, ly=430),
-]))
+# ---------------------------------------------------------------- CrocTrade
+s = Sketch(11)
+s.title("CrocTrade", "SOL · BTC · ETH trading, split into services")
+s.box(56, 250, 180, 96, "React UI", fill="violet")
+s.box(290, 250, 236, 96, "Backend API", "express", fill="orange")
+s.box(586, 226, 220, 144, "Redis", "streams", fill="red")
+s.box(886, 250, 170, 96, "Engine", "matching", fill="blue")
+s.box(586, 470, 220, 96, "Poller", "market prices", fill="yellow")
+s.box(886, 470, 170, 96, "Postgres", fill="green")
+s.arrow(240, 298, 284, 298)
+s.arrow(530, 298, 580, 298)
+s.arrow(810, 298, 880, 298)
+s.arrow(696, 464, 696, 376)
+s.text(708, 428, "prices", 22, color="#495057", anchor="start")
+s.arrow(971, 352, 971, 464, both=True)
+s.text(984, 414, "source of truth", 19, color="#868e96", anchor="start")
+covers["croctrade"] = s
 
-a = "#3b82f6"
-covers["hire"] = frame(a, "Hire", "hiring platform · full stack", "\n".join([
-    box(64, 250, 250, 110, "React", "Zustand state", a),
-    box(394, 250, 280, 110, "Express API", "TypeScript · RBAC", a, strong=True),
-    box(754, 250, 180, 110, "Prisma", "ORM", a),
-    box(1000, 250, 150, 110, "Postgres", "", a),
-    arrow(314, 305, 390, 305, a, "JWT cookie"),
-    arrow(674, 305, 750, 305, a),
-    arrow(934, 305, 996, 305, a),
-    chips(64, 440, ["HR", "Engineer", "Admin"], a),
-    chips(64, 500, ["GET /jobs?page=3&limit=20", "POST /applications"], a),
-    '  <text x="64" y="600" font-family="' + MONO + '" font-size="18" fill="#7d7d86">roles · pagination · CRUD · hard deletes</text>',
-]))
+# ---------------------------------------------------------------- Hire
+s = Sketch(23)
+s.title("Hire", "connecting HR folks with engineers")
+s.box(56, 250, 210, 110, "React", "zustand", fill="violet")
+s.box(346, 250, 250, 110, "Express API", "typescript", fill="orange")
+s.box(676, 250, 170, 110, "Prisma", fill="teal")
+s.box(926, 250, 200, 110, "Postgres", fill="green")
+s.arrow(270, 305, 340, 305)
+s.text(305, 240, "jwt", 22, color="#495057")
+s.arrow(600, 305, 670, 305)
+s.arrow(850, 305, 920, 305)
+s.text(346, 450, "roles: HR · engineer · admin", 24, anchor="start")
+s.text(346, 494, "GET /jobs?page=3&limit=20", 24, anchor="start", color="#495057")
+covers["hire"] = s
 
-a = "#f97316"
-covers["rust-auth"] = frame(a, "Auth service in Rust", "embeddable authentication", "\n".join([
-    box(64, 260, 220, 110, "Client", "browser / app", a),
-    box(400, 230, 330, 170, "auth-service", "issue · verify · refresh", a, strong=True),
-    box(860, 200, 290, 90, "GET /admin", "role: admin", a),
-    box(860, 320, 290, 90, "GET /me", "role: user", a),
-    arrow(284, 315, 396, 315, a, "HttpOnly JWT", both=True),
-    arrow(730, 290, 856, 245, a),
-    arrow(730, 345, 856, 365, a),
-    '  <text x="64" y="500" font-family="' + MONO + '" font-size="20" fill="#b9b9c0">#[require_role("admin")]</text>',
-    '  <text x="64" y="540" font-family="' + MONO + '" font-size="20" fill="#7d7d86">async fn admin_panel(session: Session) -&gt; impl Responder</text>',
-    '  <text x="64" y="600" font-family="' + MONO + '" font-size="18" fill="#7d7d86">sessions · RBAC per route · token rotation</text>',
-]))
+# ---------------------------------------------------------------- Rust auth
+s = Sketch(37)
+s.title("Auth service in Rust", "drop-in login, sessions and roles")
+s.box(56, 270, 190, 100, "Client", fill="violet")
+s.box(386, 236, 300, 168, "auth service", "issue · verify · refresh", fill="orange")
+s.box(846, 196, 270, 90, "GET /admin", "role: admin", fill="red")
+s.box(846, 356, 270, 90, "GET /me", "role: user", fill="green")
+s.arrow(250, 320, 380, 320, both=True)
+s.text(315, 290, "jwt", 22, color="#495057")
+s.text(315, 360, "httponly", 22, color="#495057")
+s.arrow(690, 290, 840, 245)
+s.arrow(690, 350, 840, 400)
+s.text(386, 500, "#[require_role(\"admin\")]", 24, anchor="start", color="#495057")
+covers["rust-auth"] = s
 
-a = "#a855f7"
-covers["video-conf"] = frame(a, "Video & Screen Conferencing", "peer-to-peer over WebRTC", "\n".join([
-    box(64, 230, 300, 190, "Peer A", "video · audio · screen", a),
-    box(836, 230, 300, 190, "Peer B", "video · audio · screen", a),
-    box(450, 500, 300, 100, "Signaling", "Node · WebSocket", a, strong=True),
-    arrow(364, 300, 832, 300, a, "media (WebRTC, direct)", both=True),
-    arrow(220, 420, 446, 540, a, "offer", dashed=True),
-    arrow(754, 540, 980, 420, a, "answer", dashed=True),
-    '  <circle cx="214" cy="320" r="34" fill="none" stroke="' + a + '" stroke-opacity="0.6" stroke-width="2"/>',
-    '  <path d="M160 400c10-36 98-36 108 0" fill="none" stroke="' + a + '" stroke-opacity="0.6" stroke-width="2"/>',
-    '  <rect x="900" y="290" width="170" height="96" rx="8" fill="none" stroke="' + a + '" stroke-opacity="0.6" stroke-width="2"/>',
-    '  <path d="M960 386v18M940 404h40" stroke="' + a + '" stroke-opacity="0.6" stroke-width="2"/>',
-]))
+# ---------------------------------------------------------------- Video conferencing
+s = Sketch(41)
+s.title("Video & screen conferencing", "peer to peer over WebRTC")
+s.box(56, 196, 270, 190, "Peer A", "video · audio · screen", fill="blue")
+s.box(874, 196, 270, 190, "Peer B", "video · audio · screen", fill="blue")
+s.box(465, 452, 270, 110, "Signaling", "node · websocket", fill="yellow")
+s.arrow(330, 260, 868, 260, "media goes direct", both=True)
+s.elbow([(191, 392), (191, 507), (459, 507)], "offer", dashed=True)
+s.elbow([(741, 507), (1009, 507), (1009, 392)], "answer", dashed=True, label_at=1)
+covers["video-conf"] = s
 
-a = "#14b8a6"
-covers["crm"] = frame(a, "CRM Integrations", "OAuth 2.0 · FastAPI", "\n".join([
-    box(64, 290, 240, 110, "Web app", "connect →", a),
-    box(394, 260, 300, 170, "FastAPI", "auth code · state · refresh", a, strong=True),
-    box(880, 190, 270, 80, "Airtable", "", a),
-    box(880, 305, 270, 80, "HubSpot", "", a),
-    box(880, 420, 270, 80, "Notion", "", a),
-    box(394, 510, 300, 90, "Token store", "Redis", a),
-    arrow(304, 345, 390, 345, a),
-    arrow(694, 300, 876, 230, a),
-    arrow(694, 345, 876, 345, a, "OAuth 2.0", ly=332, lx=790),
-    arrow(694, 390, 876, 460, a),
-    arrow(544, 430, 544, 506, a, both=True),
-]))
+# ---------------------------------------------------------------- CRM integrations
+s = Sketch(53)
+s.title("CRM integrations", "one OAuth flow, many providers")
+s.box(56, 262, 190, 100, "Web app", fill="violet")
+s.box(336, 236, 260, 152, "FastAPI", "oauth 2.0", fill="orange")
+s.box(716, 156, 220, 80, "Airtable", fill="yellow")
+s.box(716, 272, 220, 80, "HubSpot", fill="red")
+s.box(716, 388, 220, 80, "Notion", fill="gray")
+s.box(336, 470, 260, 96, "token store", "redis", fill="green")
+s.arrow(250, 312, 330, 312)
+s.arrow(600, 270, 710, 196)
+s.arrow(600, 312, 710, 312)
+s.arrow(600, 354, 710, 428)
+s.arrow(466, 394, 466, 464, both=True)
+s.text(962, 320, "+ more by config", 21, color="#868e96", anchor="start")
+covers["crm"] = s
 
-a = "#eab308"
-nodes = {"bread": (230, 300), "milk": (230, 470), "butter": (560, 385), "jam": (880, 260), "eggs": (880, 510)}
-edges = [("bread", "butter", "conf 0.72"), ("milk", "butter", "conf 0.64"), ("butter", "jam", "lift 1.8"), ("butter", "eggs", "lift 1.4")]
-body = []
-for s, t, lab in edges:
-    (x1, y1), (x2, y2) = nodes[s], nodes[t]
-    body.append(arrow(x1 + 70, y1, x2 - 74, y2, a, lab))
-for n, (x, y) in nodes.items():
-    strong = n == "butter"
-    body.append(f'  <circle cx="{x}" cy="{y}" r="68" fill="{a}" fill-opacity="{0.18 if strong else 0.06}" stroke="{a}" stroke-opacity="{0.9 if strong else 0.45}" stroke-width="2"/>')
-    body.append(f'  <text x="{x}" y="{y + 9}" text-anchor="middle" font-family="{FONT}" font-size="26" font-weight="600" fill="#ececec">{n}</text>')
-body.append(f'  <text x="64" y="620" font-family="{MONO}" font-size="18" fill="#7d7d86">Apriori · FP-growth · support · confidence · lift</text>')
-covers["market-basket"] = frame(a, "Market Basket Analysis", "association rules", "\n".join(body))
+# ---------------------------------------------------------------- Market basket
+s = Sketch(67)
+s.title("Market basket analysis", "apriori · fp-growth")
+s.ellipse(230, 270, 100, 56, "bread", fill="yellow")
+s.ellipse(230, 470, 100, 56, "milk", fill="blue")
+s.ellipse(590, 370, 116, 64, "butter", fill="orange")
+s.ellipse(960, 250, 100, 56, "jam", fill="red")
+s.ellipse(960, 490, 100, 56, "eggs", fill="green")
+s.arrow(330, 286, 478, 346, "conf 0.72", label_dy=-24)
+s.arrow(330, 454, 478, 394, "conf 0.64", label_dy=40)
+s.arrow(704, 346, 862, 274, "lift 1.8", label_dy=-24)
+s.arrow(704, 394, 862, 470, "lift 1.4", label_dy=40)
+covers["market-basket"] = s
 
-a = "#ec4899"
-covers["face-mask"] = frame(a, "Face Mask Detection", "MobileNetV2 · real time", "\n".join([
-    f'  <ellipse cx="420" cy="400" rx="120" ry="150" fill="none" stroke="#9a9aa2" stroke-opacity="0.6" stroke-width="3"/>',
-    f'  <circle cx="375" cy="360" r="10" fill="#9a9aa2" fill-opacity="0.7"/><circle cx="465" cy="360" r="10" fill="#9a9aa2" fill-opacity="0.7"/>',
-    f'  <path d="M318 420q102 -30 204 0l-14 80q-88 40 -176 0z" fill="{a}" fill-opacity="0.25" stroke="{a}" stroke-width="3"/>',
-    f'  <rect x="270" y="225" width="300" height="350" rx="6" fill="none" stroke="{a}" stroke-width="3" stroke-dasharray="14 8"/>',
-    f'  <rect x="270" y="187" width="190" height="38" rx="6" fill="{a}"/>',
-    f'  <text x="285" y="214" font-family="{MONO}" font-size="20" font-weight="700" fill="#0b0b0d">mask 0.97</text>',
-    box(720, 230, 420, 90, "Video frame", "OpenCV capture", a),
-    box(720, 360, 420, 90, "MobileNetV2", "CNN classifier", a, strong=True),
-    box(720, 490, 420, 90, "mask / no mask", "per face, per frame", a),
-    arrow(930, 320, 930, 356, a),
-    arrow(930, 450, 930, 486, a),
-]))
+# ---------------------------------------------------------------- Face mask
+s = Sketch(79)
+s.title("Face mask detection", "mobilenetv2, frame by frame")
+s.ellipse(300, 380, 120, 150)
+s.ellipse(258, 336, 10, 10)
+s.ellipse(342, 336, 10, 10)
+s.box(218, 392, 164, 86, fill="blue")
+s.box(150, 196, 300, 360, dashed=True)
+s.text(152, 184, "mask 0.97", 26, anchor="start", color="#e03131")
+s.box(640, 186, 420, 92, "video frame", fill="gray")
+s.box(640, 338, 420, 92, "MobileNetV2", "cnn", fill="orange")
+s.box(640, 490, 420, 92, "mask / no mask", fill="green")
+s.arrow(850, 282, 850, 332)
+s.arrow(850, 434, 850, 484)
+covers["face-mask"] = s
 
 OUT.mkdir(parents=True, exist_ok=True)
-for name, svg in covers.items():
-    (OUT / f"{name}.svg").write_text(svg)
-    print("wrote", OUT / f"{name}.svg")
+for name, sk in covers.items():
+    (OUT / f"{name}.svg").write_text(sk.svg())
+    print("wrote", f"{name}.svg")
