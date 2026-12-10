@@ -4,7 +4,7 @@ import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import GlowBackground from "@/components/GlowBackground";
-import SteamEngine from "@/components/SteamEngine";
+import BackgroundMachine from "@/components/BackgroundMachine";
 import Footer from "@/components/Footer";
 import {
   personalInfo,
@@ -22,7 +22,7 @@ export default async function Home() {
   return (
     <>
       <GlowBackground />
-      <SteamEngine />
+      <BackgroundMachine />
       {/* Frosted haze over the engine behind the content column; fades out at the sides */}
       <div
         aria-hidden="true"
