@@ -11,7 +11,9 @@ export async function fetchContributions(
   username: string
 ): Promise<ContributionData> {
   const res = await fetch(`${API_BASE}/${username}?y=last`, {
-    cache: "force-cache",
+    // Builds may reuse a cached copy; browsers must revalidate, or a visitor
+    // keeps seeing whatever their browser cached first.
+    cache: typeof window === "undefined" ? "force-cache" : "no-cache",
     // The build must not wait on this third-party API: on Vercel it has hung
     // until the 60 s page-generation limit. On timeout the page ships without
     // the data and the heatmap fetches it in the browser instead.
