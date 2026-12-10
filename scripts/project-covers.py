@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the project cover sketches in public/images/projects/.
 
-Hand-drawn, Excalidraw-style diagrams: wobbly double strokes, hachure fills,
+Hand-drawn, Excalidraw-style diagrams in its dark theme: wobbly double strokes, hachure fills,
 hand-drawn arrows and the Virgil handwriting font (scripts/fonts, SIL OFL 1.1,
 embedded in each SVG so it renders inside an <img>). Drawing is seeded per
 image, so re-running gives the same pictures.
@@ -19,10 +19,15 @@ OUT = ROOT / "public" / "images" / "projects"
 FONT_B64 = base64.b64encode((ROOT / "scripts" / "fonts" / "Virgil.woff2").read_bytes()).decode()
 W, H = 1200, 632
 
-INK = "#1e1e1e"
-FILL = {  # Excalidraw's pastel palette
-    "blue": "#a5d8ff", "green": "#b2f2bb", "yellow": "#ffec99", "red": "#ffc9c9",
-    "violet": "#d0bfff", "orange": "#ffd8a8", "teal": "#96f2d7", "gray": "#e9ecef",
+# Excalidraw dark theme
+BG = "#121212"
+INK = "#dee2e6"
+SUB = "#adb5bd"     # secondary labels
+MUTED = "#868e96"   # notes
+ACCENT = "#ff8787"  # the face-mask score
+FILL = {  # Excalidraw's palette, darkened for a dark canvas
+    "blue": "#2f5d80", "green": "#2f6b45", "yellow": "#7a6520", "red": "#7a3a40",
+    "violet": "#574590", "orange": "#7a5028", "teal": "#23695c", "gray": "#495057",
 }
 
 
@@ -94,7 +99,7 @@ class Sketch:
             cy = y + h / 2 + (size * 0.35 if not sub else -2)
             self.text(x + w / 2, cy, label, size)
             if sub:
-                self.text(x + w / 2, cy + size * 0.95, sub, size * 0.7, color="#495057")
+                self.text(x + w / 2, cy + size * 0.95, sub, size * 0.7, color=SUB)
 
     def ellipse(self, cx, cy, rx, ry, label="", fill=None, size=30):
         if fill:
@@ -118,7 +123,7 @@ class Sketch:
         if both:
             self._head(x2, y2, x1, y1)
         if label:
-            self.text((x1 + x2) / 2, (y1 + y2) / 2 + label_dy, label, 22, color="#495057")
+            self.text((x1 + x2) / 2, (y1 + y2) / 2 + label_dy, label, 22, color=SUB)
 
     def _head(self, x1, y1, x2, y2, size=16):
         a = math.atan2(y2 - y1, x2 - x1)
@@ -133,7 +138,7 @@ class Sketch:
         self._head(ax, ay, bx, by)
         if label:
             (lx1, ly1), (lx2, ly2) = pts[label_at], pts[label_at + 1]
-            self.text((lx1 + lx2) / 2 + 26, (ly1 + ly2) / 2, label, 22, color="#495057", anchor="start")
+            self.text((lx1 + lx2) / 2 + 26, (ly1 + ly2) / 2, label, 22, color=SUB, anchor="start")
 
     def text(self, x, y, s, size, color=INK, anchor="middle"):
         self.parts.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-family="Virgil, \'Comic Sans MS\', cursive" font-size="{size:.1f}" fill="{color}">{escape(s)}</text>')
@@ -141,12 +146,12 @@ class Sketch:
     def title(self, s, note=""):
         self.text(56, 76, s, 46, anchor="start")
         if note:
-            self.text(58, 116, note, 24, color="#868e96", anchor="start")
+            self.text(58, 116, note, 24, color=MUTED, anchor="start")
 
     def svg(self):
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
                 f'<defs><style>@font-face{{font-family:"Virgil";src:url(data:font/woff2;base64,{FONT_B64}) format("woff2");}}</style></defs>'
-                f'<rect width="{W}" height="{H}" fill="#ffffff"/>' + "".join(self.parts) + "</svg>")
+                f'<rect width="{W}" height="{H}" fill="{BG}"/>' + "".join(self.parts) + "</svg>")
 
 
 covers = {}
@@ -164,9 +169,9 @@ s.arrow(240, 298, 284, 298)
 s.arrow(530, 298, 580, 298)
 s.arrow(810, 298, 880, 298)
 s.arrow(696, 464, 696, 376)
-s.text(708, 428, "prices", 22, color="#495057", anchor="start")
+s.text(708, 428, "prices", 22, color=SUB, anchor="start")
 s.arrow(971, 352, 971, 464, both=True)
-s.text(984, 414, "source of truth", 19, color="#868e96", anchor="start")
+s.text(984, 414, "source of truth", 19, color=MUTED, anchor="start")
 covers["croctrade"] = s
 
 # ---------------------------------------------------------------- Hire
@@ -177,11 +182,11 @@ s.box(346, 250, 250, 110, "Express API", "typescript", fill="orange")
 s.box(676, 250, 170, 110, "Prisma", fill="teal")
 s.box(926, 250, 200, 110, "Postgres", fill="green")
 s.arrow(270, 305, 340, 305)
-s.text(305, 240, "jwt", 22, color="#495057")
+s.text(305, 240, "jwt", 22, color=SUB)
 s.arrow(600, 305, 670, 305)
 s.arrow(850, 305, 920, 305)
 s.text(346, 450, "roles: HR · engineer · admin", 24, anchor="start")
-s.text(346, 494, "GET /jobs?page=3&limit=20", 24, anchor="start", color="#495057")
+s.text(346, 494, "GET /jobs?page=3&limit=20", 24, anchor="start", color=SUB)
 covers["hire"] = s
 
 # ---------------------------------------------------------------- Rust auth
@@ -192,11 +197,11 @@ s.box(386, 236, 300, 168, "auth service", "issue · verify · refresh", fill="or
 s.box(846, 196, 270, 90, "GET /admin", "role: admin", fill="red")
 s.box(846, 356, 270, 90, "GET /me", "role: user", fill="green")
 s.arrow(250, 320, 380, 320, both=True)
-s.text(315, 290, "jwt", 22, color="#495057")
-s.text(315, 360, "httponly", 22, color="#495057")
+s.text(315, 290, "jwt", 22, color=SUB)
+s.text(315, 360, "httponly", 22, color=SUB)
 s.arrow(690, 290, 840, 245)
 s.arrow(690, 350, 840, 400)
-s.text(386, 500, "#[require_role(\"admin\")]", 24, anchor="start", color="#495057")
+s.text(386, 500, "#[require_role(\"admin\")]", 24, anchor="start", color=SUB)
 covers["rust-auth"] = s
 
 # ---------------------------------------------------------------- Video conferencing
@@ -224,7 +229,7 @@ s.arrow(600, 270, 710, 196)
 s.arrow(600, 312, 710, 312)
 s.arrow(600, 354, 710, 428)
 s.arrow(466, 394, 466, 464, both=True)
-s.text(962, 320, "+ more by config", 21, color="#868e96", anchor="start")
+s.text(962, 320, "+ more by config", 21, color=MUTED, anchor="start")
 covers["crm"] = s
 
 # ---------------------------------------------------------------- Market basket
@@ -249,7 +254,7 @@ s.ellipse(258, 336, 10, 10)
 s.ellipse(342, 336, 10, 10)
 s.box(218, 392, 164, 86, fill="blue")
 s.box(150, 196, 300, 360, dashed=True)
-s.text(152, 184, "mask 0.97", 26, anchor="start", color="#e03131")
+s.text(152, 184, "mask 0.97", 26, anchor="start", color=ACCENT)
 s.box(640, 186, 420, 92, "video frame", fill="gray")
 s.box(640, 338, 420, 92, "MobileNetV2", "cnn", fill="orange")
 s.box(640, 490, 420, 92, "mask / no mask", fill="green")
