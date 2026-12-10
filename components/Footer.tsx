@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Mail, Check } from "lucide-react";
 import type { PersonalInfo } from "@/lib/profile";
+import GitHubAccounts from "@/components/GitHubAccounts";
 
 function TwitterIcon() {
   return (
@@ -110,9 +111,13 @@ export default function Footer({ personalInfo }: { personalInfo: PersonalInfo })
               <Mail size={16} />
             </DisabledIcon>
           )}
-          <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors">
+          <GitHubAccounts
+            accounts={personalInfo.githubAccounts}
+            buttonClassName="hover:text-zinc-300 transition-colors cursor-pointer"
+            placement="above"
+          >
             <GithubIcon />
-          </a>
+          </GitHubAccounts>
         </div>
       </div>
     </footer>

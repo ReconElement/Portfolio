@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  fetchContributions,
+  fetchMergedContributions,
   type ApiDay,
   type ContributionData,
 } from "@/lib/github-contributions";
@@ -67,20 +67,21 @@ function buildGrid(days: ApiDay[]): { cells: Cell[]; months: MonthLabel[] } {
 }
 
 export default function GitHubContributions({
-  username,
+  usernames,
   initialData,
 }: {
-  username: string;
+  usernames: string[];
   initialData: ContributionData | null;
 }) {
   const [data, setData] = useState<ContributionData | null>(initialData);
   const [fallbackFailed, setFallbackFailed] = useState(false);
+  const key = usernames.join(",");
 
-  // Fallback only: refetch client-side when the server-side prefetch failed.
+  // The build-time data can be days old: refresh it in the browser once. If
+  // that fails, keep whatever the build had (or show the empty grid).
   useEffect(() => {
-    if (data) return;
     let cancelled = false;
-    fetchContributions(username)
+    fetchMergedContributions(key.split(","))
       .then((fresh) => {
         if (!cancelled) setData(fresh);
       })
@@ -91,7 +92,7 @@ export default function GitHubContributions({
     return () => {
       cancelled = true;
     };
-  }, [data, username]);
+  }, [key]);
 
   const { cells, months } = useMemo(
     () => (data ? buildGrid(data.contributions) : { cells: [], months: [] }),
@@ -165,6 +166,9 @@ export default function GitHubContributions({
                 </span>{" "}
                 contributions{" "}
                 <span className="hidden md:inline-block">in the last year</span>
+                {usernames.length > 1 && (
+                  <span className="text-zinc-600"> · {usernames.length} accounts</span>
+                )}
               </>
             ) : (
               <span className={loading ? "animate-pulse" : undefined}>

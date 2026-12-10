@@ -17,7 +17,7 @@ import { getContributions } from "@/lib/github-contributions";
 
 export default async function Home() {
   // Fetched once at build time; the heatmap refetches in the browser if this fails.
-  const contributions = await getContributions(personalInfo.githubUsername);
+  const contributions = await getContributions(personalInfo.githubAccounts.map((a) => a.username));
 
   return (
     <>

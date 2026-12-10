@@ -31,6 +31,13 @@ export const personalInfo = {
   // A booking link (cal.com, Calendly). Empty hides "Book a Call".
   calLink: "",
   githubUsername: "ReconElement",
+  // Both accounts feed the contribution heatmap and the GitHub menu. The work
+  // account's activity is in private repos; it only counts if that account
+  // has "Include private contributions on my profile" turned on.
+  githubAccounts: [
+    { username: "ReconElement", label: "Personal projects", href: "https://github.com/ReconElement" },
+    { username: "omkar-wr", label: "Work · Interstate", href: "https://github.com/omkar-wr" },
+  ],
   rotatingTitles: [
     "Real-Time Market Data",
     "Go & TypeScript Backends",

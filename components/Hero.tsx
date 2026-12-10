@@ -16,6 +16,7 @@ import {
 import type { PersonalInfo, TechItem } from "@/lib/profile";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import GitHubContributions from "@/components/GitHubContributions";
+import GitHubAccounts from "@/components/GitHubAccounts";
 import type { ContributionData } from "@/lib/github-contributions";
 
 // ─── Rotating Titles ──────────────────────────────────
@@ -579,9 +580,9 @@ export default function Hero({
               <TooltipIcon label="LinkedIn" href={personalInfo.linkedin}>
                 <LinkedInIcon />
               </TooltipIcon>
-              <TooltipIcon label="GitHub" href={personalInfo.github}>
+              <GitHubAccounts accounts={personalInfo.githubAccounts} buttonClassName={iconBtn}>
                 <GitHubIcon />
-              </TooltipIcon>
+              </GitHubAccounts>
               <TooltipIcon
                 label="X (Twitter)"
                 href={personalInfo.twitter}
@@ -602,7 +603,7 @@ export default function Hero({
           {/* ── GitHub Contributions ───────────────── */}
           <motion.div variants={fadeInUp} className="mt-13">
             <GitHubContributions
-              username={personalInfo.githubUsername}
+              usernames={personalInfo.githubAccounts.map((a) => a.username)}
               initialData={contributions}
             />
           </motion.div>
