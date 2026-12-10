@@ -90,6 +90,39 @@ columns: 2,
 // // subheading-left: Job title/Degree, subheading-right: Location
 // // body: Native Typst content including lists (optional)
 
+// Which Interstate write-up to use: "v1" is the original (8 Dec), "v2" (10 Dec)
+// drops PR counts and the timeline. Switch back by changing this one value.
+#let interstate-version = "v2"
+
+#if interstate-version == "v2" [
+#timeline-entry(
+  heading-left: "Interstate",
+  heading-right: "August 2026 – Present",
+  subheading-left: "Full Stack Engineer",
+  subheading-right: "Remote",
+  body: [
+    - Full-stack work on a real-time multi-chain crypto trading terminal (Solana, Ethereum, Base, BNB Chain
+      and other networks): on-chain indexers, Go and TypeScript services on PostgreSQL, TimescaleDB,
+      ClickHouse and Redis Streams, real-time WebSocket APIs, and the Next.js trading UI.
+    - Built token analytics end to end: liquidity from the deepest pool across Uniswap V2/V3/V4 and Solana
+      AMMs, full holder counts beyond RPC scan limits, holder and dev-wallet funding sources, LP
+      burned/locked detection and wash-filtered volume; repeatable accuracy checks against an industry
+      benchmark found and closed gaps in pool, holder and LP data.
+    - Reworked Solana candle pricing for routed, aggregator and bonding-curve trades, with spike filtering
+      and a repair tool for stored candles in TimescaleDB.
+    - Extended the Go EVM indexer and token service to new chains: deployer-based dev wallets, holder
+      snapshots and last-active times, pool reserves, LP-locker detection and launchpad metadata.
+    - Shipped real-time features and APIs: live viewer counts over WebSockets, WebSocket hub hardening,
+      volume-ranked search with copycat and spam flags, and a batch wallet-stats API on ClickHouse.
+    - Built the frontend in Next.js, React and TypeScript: trade-page panels (pool, token info, tax, LP,
+      funding, links, similar tokens), multi-chain holders tables, wallet and portfolio views (PnL, win
+      rate, positions), wallet trackers, render optimisations on live boards, and a shared
+      frontend–backend data contract with a conformance test suite.
+    - Moved RPC, holder and balance workloads behind switchable provider fallbacks and a request budget
+      shared across the fleet.
+  ],
+)
+] else [
 #timeline-entry(
   heading-left: "Interstate",
   heading-right: "August 2026 – Present",
@@ -112,6 +145,7 @@ columns: 2,
       and built repeatable accuracy checks against a market-leading competitor to raise data quality.
   ],
 )
+]
 
 #timeline-entry(
   heading-left: "100xDevs",

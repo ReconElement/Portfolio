@@ -252,8 +252,12 @@ export interface Experience {
   visible?: boolean;
 }
 
-const allExperiences: Experience[] = [
-  {
+// Which Interstate write-up the site shows. "v1" is the original (8 Dec);
+// "v2" (10 Dec) drops PR counts and the timeline and splits backend and
+// frontend work. Switch back by changing this one value.
+const INTERSTATE_VERSION: "v1" | "v2" = "v2";
+
+const interstateV1: Experience = {
     role: "Full Stack Engineer",
     company: "Interstate",
     companyLogo: "/images/company-logos/interstate.jpg",
@@ -269,7 +273,29 @@ const allExperiences: Experience[] = [
       `${kw("Wallets & portfolio")}: PnL, win rate, positions, funding source and streaks; KOL and X (Twitter) trackers; a batch wallet-stats API on ${kw("ClickHouse")}.`,
       `${kw("Reliability")}: during a data-provider outage, moved RPC workloads to backup providers behind switchable fallbacks, and built repeatable accuracy checks against a market-leading competitor to measure and raise data quality.`,
     ],
-  },
+  };
+
+const interstateV2: Experience = {
+  role: "Full Stack Engineer",
+  company: "Interstate",
+  companyLogo: "/images/company-logos/interstate.jpg",
+  period: "Aug 2026 - Present",
+  location: "Remote",
+  type: "Full-Time",
+  description: `Full-stack work on a real-time ${kw("multi-chain crypto trading terminal")} (Solana, Ethereum, Base, BNB Chain and other networks): on-chain indexers, ${kw("Go")} and ${kw("TypeScript")} services on ${kw("PostgreSQL")}, ${kw("TimescaleDB")}, ${kw("ClickHouse")} and ${kw("Redis Streams")}, real-time ${kw("WebSocket")} APIs, and the ${kw("Next.js")} trading UI.`,
+  bullets: [
+    `${kw("Token analytics")}: liquidity from the deepest pool across Uniswap V2/V3/V4 and Solana AMMs, full holder counts beyond RPC scan limits, the first funder of each holder and dev wallet, LP burned/locked detection, and wash-filtered volume.`,
+    `${kw("Data quality")}: built repeatable accuracy checks against an industry benchmark and used them to find and fix gaps in pool, holder and LP data.`,
+    `${kw("Price charts")}: reworked Solana candle pricing for routed, aggregator and bonding-curve trades, with spike filtering and a repair tool for stored candles in TimescaleDB.`,
+    `${kw("EVM chains")}: extended the Go EVM indexer and token service to new chains: deployer-based dev wallets, holder snapshots and last-active times, pool reserves, LP-locker detection and launchpad metadata.`,
+    `${kw("Real-time & APIs")}: live viewer counts over WebSockets, WebSocket hub hardening, search ranked by live volume with copycat and spam flags, and a batch wallet-stats API on ClickHouse.`,
+    `${kw("Frontend")}: trade-page panels (pool info, token info, tax, LP, funding, links, similar tokens), holders tables with funders across chains, wallet and portfolio views (PnL, win rate, positions), wallet trackers, render optimisations on live boards, and a shared frontend–backend data contract with a conformance test suite.`,
+    `${kw("Reliability")}: moved RPC, holder and balance workloads behind switchable provider fallbacks and a request budget shared across the fleet.`,
+  ],
+};
+
+const allExperiences: Experience[] = [
+  INTERSTATE_VERSION === "v2" ? interstateV2 : interstateV1,
   {
     role: "Full Stack Engineer",
     company: "100xDevs",
