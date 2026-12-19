@@ -96,7 +96,7 @@ columns: 2,
 
 #if interstate-version == "v2" [
 #timeline-entry(
-  heading-left: "Interstate",
+  heading-left: "Blink (formerly Interstate)",
   heading-right: "August 2026 – Present",
   subheading-left: "Full Stack Engineer",
   subheading-right: "Remote",
@@ -124,7 +124,7 @@ columns: 2,
 )
 ] else [
 #timeline-entry(
-  heading-left: "Interstate",
+  heading-left: "Blink (formerly Interstate)",
   heading-right: "August 2026 – Present",
   subheading-left: "Full Stack Engineer",
   subheading-right: "Remote",

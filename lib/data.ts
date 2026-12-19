@@ -36,7 +36,7 @@ export const personalInfo = {
   // has "Include private contributions on my profile" turned on.
   githubAccounts: [
     { username: "ReconElement", label: "Personal projects", href: "https://github.com/ReconElement" },
-    { username: "omkar-wr", label: "Work · Interstate", href: "https://github.com/omkar-wr" },
+    { username: "omkar-wr", label: "Work · Blink (formerly Interstate)", href: "https://github.com/omkar-wr" },
   ],
   rotatingTitles: [
     "Real-Time Market Data",
@@ -259,7 +259,7 @@ const INTERSTATE_VERSION: "v1" | "v2" = "v2";
 
 const interstateV1: Experience = {
     role: "Full Stack Engineer",
-    company: "Interstate",
+    company: "Blink (formerly Interstate)",
     companyLogo: "/images/company-logos/interstate.jpg",
     period: "Aug 2026 - Present",
     location: "Remote",
@@ -277,7 +277,7 @@ const interstateV1: Experience = {
 
 const interstateV2: Experience = {
   role: "Full Stack Engineer",
-  company: "Interstate",
+  company: "Blink (formerly Interstate)",
   companyLogo: "/images/company-logos/interstate.jpg",
   period: "Aug 2026 - Present",
   location: "Remote",
